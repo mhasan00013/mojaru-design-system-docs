@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design System Foundations & UI Components</title>
+  <meta name="description" content="Desktop-first design system documentation extracted from a reference education website without copying proprietary brand assets.">
+  <style>
+    :root {
+      --color-ink-900: #1c1c1c;
+      --color-ink-800: #262626;
+      --color-ink-700: #363c23;
+      --color-ink-500: #808080;
+      --color-ink-400: #a4a4a4;
+      --color-ink-200: #e0e0e0;
+      --color-surface: #ffffff;
+      --color-surface-soft: #f4f6ff;
+      --color-surface-blue: #e0ebff;
+      --color-surface-peach: #fff2ed;
+      --color-surface-pink: #feeffe;
+      --color-surface-lime: #f3ffd5;
+      --color-brand-lime: #d3ff5f;
+      --color-brand-lime-strong: #bef74c;
+      --color-action-blue: #498bff;
+      --color-action-blue-hover: #2f75f4;
+      --color-accent-orange: #ff763d;
+      --color-accent-pink: #ef5da8;
+      --color-success: #45b36b;
+      --color-warning: #ffb340;
+      --color-error: #e5484d;
+      --color-info: #498bff;
+      --shadow-sm: 0 8px 28px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 18px 48px rgba(38, 38, 38, 0.12);
+      --shadow-inset-blue: inset 0 0 24px rgba(207, 224, 255, 0.9);
+      --font-display: "Inter Tight", "Arial Rounded MT Bold", "Arial", sans-serif;
+      --font-body: "Inter", "Basis Grotesque Pro", "Arial", sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --radius-2xl: 44px;
+      --radius-full: 999px;
+      --container: 1200px;
+      --page-margin: 40px;
+      --section-y: 96px;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --space-20: 80px;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--color-ink-800);
+      background: var(--color-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.45;
+      letter-spacing: 0;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .page-shell {
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 0;
+      min-height: 100vh;
+    }
+    .side-nav {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 24px 18px;
+      border-right: 1px solid rgba(28, 28, 28, 0.08);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      overflow: auto;
+      z-index: 10;
+    }
+    .doc-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 18px;
+      border-radius: 14px;
+      background: var(--color-brand-lime);
+      color: var(--color-ink-900);
+      font-weight: 900;
+      box-shadow: inset 0 0 0 1px rgba(28, 28, 28, 0.08);
+    }
+    .side-nav h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 22px;
+      line-height: 1;
+      font-weight: 900;
+    }
+    .side-nav p {
+      margin: 0 0 22px;
+      color: var(--color-ink-500);
+      font-size: 13px;
+    }
+    .side-nav a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 36px;
+      padding: 8px 12px;
+      border-radius: var(--radius-full);
+      color: var(--color-ink-800);
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+    .side-nav a:hover,
+    .side-nav a:focus-visible {
+      background: var(--color-surface-soft);
+      outline: none;
+      transform: translateX(2px);
+    }
+    .content {
+      min-width: 0;
+    }
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 720px;
+      padding: 112px var(--page-margin) 72px;
+      overflow: hidden;
+      background:
+        radial-gradient(1200px 360px at 50% -160px, var(--color-brand-lime) 0 42%, rgba(211, 255, 95, 0) 43%),
+        linear-gradient(180deg, #f9ffe9 0%, #ffffff 70%);
+    }
+    .hero-inner {
+      width: min(var(--container), 100%);
+      margin: 0 auto;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 9px 14px;
+      border-radius: var(--radius-full);
+      background: #fff;
+      color: var(--color-ink-800);
+      font-size: 14px;
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero h1 {
+      max-width: 940px;
+      margin: 24px auto 18px;
+      font-family: var(--font-display);
+      font-size: clamp(56px, 7vw, 96px);
+      line-height: 0.92;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+    .highlight {
+      display: inline;
+      padding: 0 0.08em;
+      border-radius: 0.18em;
+      background: var(--color-brand-lime);
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .hero .lede {
+      max-width: 700px;
+      margin: 0 auto 32px;
+      color: var(--color-ink-700);
+      font-size: 21px;
+      line-height: 1.32;
+      font-weight: 600;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+    .visual-board {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .visual-card {
+      min-height: 188px;
+      padding: 22px;
+      border-radius: var(--radius-2xl);
+      background: var(--color-surface-soft);
+      box-shadow: inset 0 0 0 1px rgba(73, 139, 255, 0.08);
+      text-align: left;
+    }
+    .visual-card h3,
+    .component-card h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 0.98;
+      font-weight: 900;
+    }
+    .visual-card p,
+    .component-card p {
+      margin: 0;
+      color: var(--color-ink-500);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .visual-card.peach { background: var(--color-surface-peach); }
+    .visual-card.lime { background: var(--color-surface-lime); }
+    .mini-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .main {
+      width: min(var(--container), calc(100% - (var(--page-margin) * 2)));
+      margin: 0 auto;
+    }
+    .section {
+      padding: var(--section-y) 0;
+      border-top: 1px solid rgba(28, 28, 28, 0.08);
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(260px, 420px) minmax(0, 1fr);
+      gap: 64px;
+      align-items: start;
+      margin-bottom: 40px;
+    }
+    .section-kicker {
+      display: block;
+      margin-bottom: 10px;
+      color: var(--color-action-blue);
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(34px, 5vw, 68px);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+    h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 28px;
+      line-height: 1;
+      font-weight: 900;
+    }
+    h4 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      line-height: 1.2;
+      font-weight: 900;
+    }
+    .section-intro {
+      margin: 0;
+      color: var(--color-ink-500);
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .callout {
+      display: grid;
+      gap: 14px;
+      padding: 26px;
+      border-radius: var(--radius-xl);
+      background: var(--color-surface-soft);
+      box-shadow: var(--shadow-inset-blue);
+    }
+    .keyword-row,
+    .state-row,
+    .token-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .pill,
+    .tag,
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      background: var(--color-surface-soft);
+      color: var(--color-ink-800);
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .tag { border: 1px solid rgba(28, 28, 28, 0.08); background: #fff; }
+    .badge { min-height: 28px; padding: 6px 10px; background: var(--color-brand-lime); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .grid-2 > *,
+    .grid-3 > *,
+    .grid-4 > * {
+      min-width: 0;
+    }
+    .panel,
+    .component-card,
+    .table-wrap {
+      padding: 24px;
+      border: 1px solid rgba(28, 28, 28, 0.08);
+      border-radius: var(--radius-xl);
+      background: #fff;
+    }
+    .panel.soft { background: var(--color-surface-soft); box-shadow: var(--shadow-inset-blue); }
+    .panel.lime { background: var(--color-surface-lime); }
+    .panel.peach { background: var(--color-surface-peach); }
+    .panel.pink { background: var(--color-surface-pink); }
+    .panel.blue { background: var(--color-surface-blue); }
+    .meta {
+      color: var(--color-ink-500);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .swatch {
+      overflow: hidden;
+      border: 1px solid rgba(28, 28, 28, 0.08);
+      border-radius: var(--radius-lg);
+      background: #fff;
+    }
+    .swatch-color { height: 84px; }
+    .swatch-body { padding: 14px; }
+    .swatch strong { display: block; font-size: 14px; }
+    .swatch code,
+    td code,
+    .code-line {
+      color: var(--color-ink-700);
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .contrast {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 36px;
+      margin-top: 10px;
+      padding: 6px 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 14px 12px;
+      border-bottom: 1px solid rgba(28, 28, 28, 0.08);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: var(--color-ink-500);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    tr:last-child td { border-bottom: 0; }
+    .type-sample {
+      display: grid;
+      gap: 4px;
+    }
+    .type-sample span:first-child {
+      font-family: var(--font-display);
+      font-weight: 900;
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 14px 28px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-full);
+      background: var(--color-ink-800);
+      color: #fff;
+      font-weight: 900;
+      line-height: 1;
+      transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #000; box-shadow: var(--shadow-sm); }
+    .button:focus-visible,
+    .input:focus-visible,
+    .select:focus-visible,
+    .textarea:focus-visible,
+    .icon-button:focus-visible,
+    .tab:focus-visible {
+      outline: 3px solid rgba(73, 139, 255, 0.55);
+      outline-offset: 3px;
+    }
+    .button.secondary { background: #fff; color: var(--color-ink-800); border-color: rgba(28, 28, 28, 0.1); }
+    .button.tertiary { min-height: 44px; padding: 10px 14px; background: transparent; color: var(--color-ink-800); }
+    .button.blue { background: var(--color-action-blue); }
+    .button.lime { background: var(--color-brand-lime); color: var(--color-ink-900); }
+    .button.small { min-height: 40px; padding: 10px 16px; font-size: 13px; }
+    .button.large { min-height: 60px; padding: 18px 34px; font-size: 18px; }
+    .button.disabled,
+    .button:disabled {
+      opacity: 0.45;
+      pointer-events: none;
+      box-shadow: none;
+    }
+    .loading-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 900ms ease-in-out infinite alternate;
+    }
+    @keyframes pulse { to { opacity: 0.35; transform: scale(0.75); } }
+    .icon-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: var(--color-ink-800);
+      color: #fff;
+    }
+    .link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--color-ink-800);
+      font-weight: 900;
+      text-decoration: underline;
+      text-decoration-color: var(--color-brand-lime);
+      text-decoration-thickness: 8px;
+      text-underline-offset: -3px;
+    }
+    .field-stack {
+      display: grid;
+      gap: 8px;
+    }
+    label { font-size: 13px; font-weight: 900; }
+    .input,
+    .select,
+    .textarea {
+      width: 100%;
+      min-height: 58px;
+      padding: 18px 20px;
+      border: 1px solid var(--color-surface-soft);
+      border-radius: 40px;
+      background: var(--color-surface-soft);
+      color: var(--color-ink-800);
+      font-weight: 700;
+    }
+    .textarea {
+      min-height: 128px;
+      border-radius: var(--radius-lg);
+      resize: vertical;
+    }
+    .input.error { border-color: rgba(229, 72, 77, 0.55); background: #fff5f5; }
+    .helper { color: var(--color-ink-500); font-size: 12px; font-weight: 700; }
+    .helper.error { color: var(--color-error); }
+    .control-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+    .check,
+    .radio {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+    }
+    .check input,
+    .radio input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--color-ink-800);
+    }
+    .toggle {
+      position: relative;
+      display: inline-flex;
+      width: 52px;
+      height: 30px;
+      border-radius: var(--radius-full);
+      background: var(--color-ink-200);
+      vertical-align: middle;
+    }
+    .toggle::after {
+      content: "";
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+      transition: transform 160ms ease;
+    }
+    .toggle.on { background: var(--color-brand-lime); }
+    .toggle.on::after { transform: translateX(22px); }
+    .tabs {
+      display: inline-flex;
+      max-width: 100%;
+      gap: 8px;
+      padding: 5px;
+      border-radius: var(--radius-full);
+      background: var(--color-surface-soft);
+      box-shadow: var(--shadow-inset-blue);
+      overflow-x: auto;
+    }
+    .tab {
+      border: 0;
+      min-height: 42px;
+      padding: 10px 18px;
+      border-radius: var(--radius-full);
+      background: transparent;
+      color: var(--color-ink-800);
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .tab[aria-selected="true"] { background: var(--color-accent-orange); color: #fff; }
+    .avatar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--color-surface-blue);
+      color: var(--color-ink-800);
+      font-weight: 900;
+      box-shadow: inset 0 0 0 3px #fff;
+    }
+    .tooltip-wrap { position: relative; display: inline-flex; }
+    .tooltip {
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% + 10px);
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 220px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--color-ink-800);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 160ms ease, transform 160ms ease;
+    }
+    .tooltip-wrap:hover .tooltip { opacity: 1; transform: translateX(-50%) translateY(-2px); }
+    .course-card {
+      display: grid;
+      min-height: 300px;
+      padding: 24px;
+      border-radius: var(--radius-2xl);
+      background: var(--color-surface-peach);
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+    .course-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .course-card .visual-strip {
+      align-self: end;
+      height: 96px;
+      border-radius: var(--radius-lg);
+      background:
+        linear-gradient(135deg, rgba(255, 118, 61, 0.2), rgba(255,255,255,0)),
+        repeating-linear-gradient(135deg, rgba(255,255,255,.72) 0 10px, rgba(255,255,255,.24) 10px 20px);
+    }
+    .pricing-card {
+      display: grid;
+      gap: 18px;
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: var(--color-surface-soft);
+      box-shadow: var(--shadow-inset-blue);
+    }
+    .price {
+      font-family: var(--font-display);
+      font-size: 44px;
+      line-height: 1;
+      font-weight: 900;
+    }
+    .accordion details {
+      border-bottom: 1px solid rgba(28, 28, 28, 0.08);
+      padding: 18px 0;
+    }
+    .accordion summary {
+      cursor: pointer;
+      font-weight: 900;
+      list-style: none;
+    }
+    .accordion summary::-webkit-details-marker { display: none; }
+    .accordion p { margin: 10px 0 0; color: var(--color-ink-500); font-weight: 600; }
+    .modal-demo {
+      display: grid;
+      place-items: center;
+      min-height: 360px;
+      border-radius: var(--radius-xl);
+      background: rgba(28, 28, 28, 0.36);
+    }
+    .modal-card {
+      width: min(420px, calc(100% - 32px));
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: var(--color-surface-soft);
+    }
+    .alert,
+    .toast {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface-lime);
+      font-weight: 800;
+    }
+    .toast {
+      width: fit-content;
+      background: var(--color-ink-800);
+      color: #fff;
+      box-shadow: var(--shadow-md);
+    }
+    .pagination,
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .page-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--color-surface-soft);
+      font-weight: 900;
+    }
+    .page-btn.active { background: var(--color-ink-800); color: #fff; }
+    .footer-demo {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, 1fr);
+      gap: 24px;
+      padding: 28px;
+      border-radius: var(--radius-xl);
+      background: var(--color-surface-lime);
+    }
+    .footer-demo a {
+      display: block;
+      margin: 8px 0;
+      color: var(--color-ink-700);
+      font-size: 14px;
+      font-weight: 800;
+    }
+    .responsive-frames {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr .7fr;
+      gap: 18px;
+      align-items: end;
+    }
+    .frame {
+      padding: 14px;
+      border: 1px solid rgba(28, 28, 28, 0.08);
+      border-radius: var(--radius-lg);
+      background: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+    .frame-screen {
+      display: grid;
+      gap: 10px;
+      min-height: 180px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--color-surface-soft);
+    }
+    .frame.mobile { max-width: 220px; }
+    .frame-line {
+      height: 12px;
+      border-radius: var(--radius-full);
+      background: rgba(73, 139, 255, 0.18);
+    }
+    .frame-card {
+      min-height: 54px;
+      border-radius: var(--radius-md);
+      background: #fff;
+    }
+    .do-dont {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .do,
+    .dont {
+      padding: 24px;
+      border-radius: var(--radius-xl);
+      border: 1px solid rgba(28, 28, 28, 0.08);
+    }
+    .do { background: #f5ffe1; }
+    .dont { background: #fff3f5; }
+    .list {
+      margin: 14px 0 0;
+      padding-left: 20px;
+      color: var(--color-ink-700);
+      font-weight: 700;
+    }
+    .list li { margin: 8px 0; }
+    .token-code {
+      display: grid;
+      gap: 8px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: var(--color-ink-800);
+      color: #fff;
+      overflow: auto;
+    }
+    .token-code code { color: #fff; }
+    .small-note {
+      margin-top: 18px;
+      color: var(--color-ink-500);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    [data-icon] {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.4;
+    }
+
+    @media (max-width: 1023px) {
+      :root { --page-margin: 24px; --section-y: 72px; }
+      .page-shell { display: block; }
+      .side-nav {
+        position: sticky;
+        height: auto;
+        top: 0;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 10px 12px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(28, 28, 28, 0.08);
+        overflow-x: auto;
+        max-width: 100vw;
+      }
+      .doc-mark,
+      .side-nav h2,
+      .side-nav p { display: none; }
+      .side-nav a { white-space: nowrap; }
+      .hero { min-height: auto; padding-top: 72px; }
+      .hero-inner,
+      .main {
+        width: min(var(--container), calc(100vw - (var(--page-margin) * 2)));
+      }
+      .visual-board,
+      .section-head,
+      .grid-2,
+      .grid-3,
+      .grid-4,
+      .swatch-grid,
+      .responsive-frames,
+      .footer-demo { grid-template-columns: 1fr; }
+      .table-wrap { overflow-x: auto; }
+      table { min-width: 720px; }
+    }
+
+    @media (max-width: 640px) {
+      :root { --page-margin: 20px; --section-y: 56px; }
+      .hero h1 { font-size: 42px; line-height: .92; }
+      .hero .lede { font-size: 16px; }
+      .hero-actions,
+      .control-line,
+      .state-row { align-items: stretch; }
+      .button { width: 100%; }
+      .panel,
+      .component-card,
+      .table-wrap { padding: 18px; border-radius: var(--radius-lg); }
+      .do-dont { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="side-nav" aria-label="Documentation sections">
+      <div class="doc-mark">DS</div>
+      <h2>Foundations</h2>
+      <p>Reverse-engineered visual principles from the supplied reference URL.</p>
+      <a href="#dna"><i data-lucide="sparkles"></i>Visual DNA</a>
+      <a href="#color"><i data-lucide="palette"></i>Color</a>
+      <a href="#type"><i data-lucide="type"></i>Typography</a>
+      <a href="#layout"><i data-lucide="layout-grid"></i>Layout</a>
+      <a href="#spacing"><i data-lucide="ruler"></i>Spacing</a>
+      <a href="#effects"><i data-lucide="layers"></i>Shape & Effects</a>
+      <a href="#components"><i data-lucide="component"></i>Components</a>
+      <a href="#media"><i data-lucide="image"></i>Icons & Imagery</a>
+      <a href="#motion"><i data-lucide="mouse-pointer-click"></i>Motion</a>
+      <a href="#responsive"><i data-lucide="smartphone"></i>Responsive</a>
+      <a href="#access"><i data-lucide="accessibility"></i>Accessibility</a>
+      <a href="#tokens"><i data-lucide="braces"></i>Tokens</a>
+      <a href="#examples"><i data-lucide="layout-template"></i>Examples</a>
+    </aside>
+
+    <div class="content">
+      <header class="hero">
+        <div class="hero-inner">
+          <span class="eyebrow"><i data-lucide="scan-eye"></i>Design-system extraction</span>
+          <h1>Soft-edged education UI with <span class="highlight">bold playful clarity</span></h1>
+          <p class="lede">A Figma-ready foundations page documenting reusable visual principles, tokens, layout rules, and component behavior observed from the reference website.</p>
+          <div class="hero-actions">
+            <a class="button" href="#components"><i data-lucide="boxes"></i>View Components</a>
+            <a class="button secondary" href="#tokens"><i data-lucide="braces"></i>Jump to Tokens</a>
+          </div>
+          <div class="visual-board" aria-label="Visual identity preview">
+            <article class="visual-card peach">
+              <span class="badge">Observed</span>
+              <h3>Oversized display type</h3>
+              <p>Heavy rounded headlines, tight line height, expressive emphasis marks.</p>
+              <div class="mini-stack"><span class="pill">96 / 68 / 42</span><span class="pill">900 weight</span></div>
+            </article>
+            <article class="visual-card">
+              <span class="badge">Estimated</span>
+              <h3>Pastel course cards</h3>
+              <p>Large rounded panels, low borders, playful accent strips, compact content.</p>
+              <div class="mini-stack"><span class="pill">44px radius</span><span class="pill">24-32px padding</span></div>
+            </article>
+            <article class="visual-card lime">
+              <span class="badge">Observed</span>
+              <h3>Pill-first controls</h3>
+              <p>Navigation, CTAs, tabs, chips, and selection states lean on capsules.</p>
+              <div class="mini-stack"><span class="pill">999px</span><span class="pill">44px+ targets</span></div>
+            </article>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="section" id="dna">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">01 Visual DNA</span>
+              <h2>Friendly, high-energy, structured.</h2>
+            </div>
+            <div class="callout">
+              <p class="section-intro">The reference combines a child-centered playful mood with disciplined SaaS-like component structure. It feels approachable, optimistic, and conversion-oriented without relying on dense ornament.</p>
+              <div class="keyword-row">
+                <span class="tag">Playful</span><span class="tag">Rounded</span><span class="tag">Confident</span><span class="tag">Bright</span><span class="tag">Pastel</span><span class="tag">Modular</span><span class="tag">Accessible</span><span class="tag">Action-led</span>
+              </div>
+            </div>
+          </div>
+          <div class="grid-3">
+            <article class="panel">
+              <h4>Brand Personality</h4>
+              <p class="meta">Curious, mentor-like, optimistic, and youthful. The system avoids corporate severity by pairing black text with soft surfaces and unexpected lime highlights.</p>
+            </article>
+            <article class="panel">
+              <h4>Hierarchy</h4>
+              <p class="meta">Very large section headlines anchor each band. Supporting text is compact, usually centered or placed in tight cards with obvious CTA placement.</p>
+            </article>
+            <article class="panel">
+              <h4>Repeating Patterns</h4>
+              <p class="meta">Pills, 32-44px radii, pastel content blocks, inset blue surfaces, lime emphasis, compact captions, and generous section breathing room.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="color">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">02 Color System</span>
+              <h2>Black ink, lime signal, soft pastel fields.</h2>
+            </div>
+            <p class="section-intro">Values marked observed came from rendered styles in the live page. Scale steps are estimated extensions for token completeness and should be tuned against future brand decisions.</p>
+          </div>
+          <div class="swatch-grid">
+            <div class="swatch"><div class="swatch-color" style="background:#262626"></div><div class="swatch-body"><strong>Ink Primary</strong><code>#262626</code><p class="meta">Observed. Text, primary buttons.</p><div class="contrast" style="background:#262626;color:#fff">White text AA</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#d3ff5f"></div><div class="swatch-body"><strong>Brand Lime</strong><code>#D3FF5F</code><p class="meta">Observed. Highlights, badges, hero curves.</p><div class="contrast" style="background:#d3ff5f;color:#262626">Ink text AA</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#498bff"></div><div class="swatch-body"><strong>Action Blue</strong><code>#498BFF</code><p class="meta">Observed. Interactive accents.</p><div class="contrast" style="background:#498bff;color:#fff">White text AA large</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#f4f6ff"></div><div class="swatch-body"><strong>Soft Surface</strong><code>#F4F6FF</code><p class="meta">Observed. Inputs, tabs, modal cards.</p><div class="contrast" style="background:#f4f6ff;color:#262626">Ink text AA</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#fff2ed"></div><div class="swatch-body"><strong>Peach Course</strong><code>#FFF2ED</code><p class="meta">Observed. Category card surface.</p><div class="contrast" style="background:#fff2ed;color:#262626">Ink text AA</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#feeffe"></div><div class="swatch-body"><strong>Pink Surface</strong><code>#FEEFFE</code><p class="meta">Observed. Category card surface.</p><div class="contrast" style="background:#feeffe;color:#262626">Ink text AA</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#f3ffd5"></div><div class="swatch-body"><strong>Lime Surface</strong><code>#F3FFD5</code><p class="meta">Observed. Category and footer-like surfaces.</p><div class="contrast" style="background:#f3ffd5;color:#262626">Ink text AA</div></div></div>
+            <div class="swatch"><div class="swatch-color" style="background:#ff763d"></div><div class="swatch-body"><strong>Orange Accent</strong><code>#FF763D</code><p class="meta">Observed. Pill labels, tabs.</p><div class="contrast" style="background:#ff763d;color:#262626">Ink text AA large</div></div></div>
+          </div>
+          <div class="table-wrap" style="margin-top:18px">
+            <table>
+              <thead><tr><th>Scale</th><th>Lime</th><th>Blue</th><th>Ink</th><th>Usage</th></tr></thead>
+              <tbody>
+                <tr><td>50</td><td><code>#FAFFE9</code></td><td><code>#F4F6FF</code></td><td><code>#F7F7F7</code></td><td>Estimated page backgrounds.</td></tr>
+                <tr><td>100</td><td><code>#F3FFD5</code></td><td><code>#E0EBFF</code></td><td><code>#E0E0E0</code></td><td>Observed soft surfaces and dividers.</td></tr>
+                <tr><td>300</td><td><code>#D3FF5F</code></td><td><code>#86B4FF</code></td><td><code>#A4A4A4</code></td><td>Observed brand highlight / estimated muted text.</td></tr>
+                <tr><td>500</td><td><code>#BEF74C</code></td><td><code>#498BFF</code></td><td><code>#808080</code></td><td>Observed active accents.</td></tr>
+                <tr><td>700</td><td><code>#80B61A</code></td><td><code>#2F75F4</code></td><td><code>#363C23</code></td><td>Estimated hover and semantic variants.</td></tr>
+                <tr><td>900</td><td><code>#364F00</code></td><td><code>#153E90</code></td><td><code>#1C1C1C</code></td><td>Observed deep ink and estimated dark accents.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="type">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">03 Typography</span>
+              <h2>Rounded grotesk with tight display rhythm.</h2>
+            </div>
+            <p class="section-intro">Observed fonts include TT Commons for large headings and Basis Grotesque Pro for body/UI. Because those are proprietary, use Inter Tight and Inter as practical approximations.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Style</th><th>Sample</th><th>Size / Line</th><th>Weight</th><th>Usage</th></tr></thead>
+              <tbody>
+                <tr><td>Display Large</td><td><div class="type-sample"><span style="font-size:56px;line-height:.92">Curious builders</span><code>font-display</code></div></td><td>96 / 88 desktop, 42 / 39 mobile</td><td>900</td><td>Hero headline.</td></tr>
+                <tr><td>Display Medium</td><td><div class="type-sample"><span style="font-size:44px;line-height:1">Big section idea</span><code>font-display</code></div></td><td>68 / 68 desktop, 32 / 29 mobile</td><td>900</td><td>Major sections.</td></tr>
+                <tr><td>H1</td><td><div class="type-sample"><span style="font-size:42px;line-height:1">Page title</span><code>font-display</code></div></td><td>56 / 54</td><td>900</td><td>Documentation pages.</td></tr>
+                <tr><td>H2</td><td><div class="type-sample"><span style="font-size:34px;line-height:1">Component title</span><code>font-display</code></div></td><td>42 / 42</td><td>900</td><td>Subsections, cards.</td></tr>
+                <tr><td>H3 / H4</td><td><div class="type-sample"><span style="font-size:24px;line-height:.95">Card heading</span><code>font-display</code></div></td><td>24 / 23</td><td>700-900</td><td>Cards and modal headings.</td></tr>
+                <tr><td>Body Large</td><td><div class="type-sample"><span style="font-family:var(--font-body);font-size:21px;font-weight:600">Supportive explanation text.</span><code>font-body</code></div></td><td>21 / 27</td><td>400-600</td><td>Hero and section leads.</td></tr>
+                <tr><td>Body Medium</td><td><div class="type-sample"><span style="font-family:var(--font-body);font-size:16px;font-weight:600">Default paragraph text.</span><code>font-body</code></div></td><td>16 / 22</td><td>400-600</td><td>Body copy, UI descriptions.</td></tr>
+                <tr><td>Body Small</td><td><div class="type-sample"><span style="font-family:var(--font-body);font-size:14px;font-weight:700">Compact supporting text.</span><code>font-body</code></div></td><td>14 / 19</td><td>600-700</td><td>Cards, table cells.</td></tr>
+                <tr><td>Label / Caption</td><td><div class="type-sample"><span style="font-family:var(--font-body);font-size:12px;font-weight:900;text-transform:uppercase">Token label</span><code>font-body</code></div></td><td>12-13 / 16</td><td>800-900</td><td>Badges, captions, metadata.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="layout">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">04 Layout & Grid</span>
+              <h2>Wide center stage, modular cards.</h2>
+            </div>
+            <p class="section-intro">Observed desktop sections use full-width bands, 40px page margins, and content blocks around 1200-1360px. Mobile collapses to single-column cards with 24px side margins.</p>
+          </div>
+          <div class="grid-3">
+            <article class="panel soft"><h4>Desktop</h4><p class="meta">1024-1439px. 12-column grid, 40px margins, 18-24px gutters, max content 1200-1360px. Cards often arrange 3-up or 2-column hero/media blocks.</p></article>
+            <article class="panel lime"><h4>Tablet</h4><p class="meta">768-1023px. 8-column grid, 24px margins, cards move to 2-up or horizontal scroll when preserving playful density matters.</p></article>
+            <article class="panel peach"><h4>Mobile</h4><p class="meta">360-767px. 4-column grid, 20-24px margins, nav compresses to language/login/burger, CTAs become full-width where useful.</p></article>
+          </div>
+        </section>
+
+        <section class="section" id="spacing">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">05 Spacing</span>
+              <h2>4px base, 80px section cadence.</h2>
+            </div>
+            <p class="section-intro">The reference mixes compact component internals with generous page-level breathing room. Use 8px steps for product consistency, with 4px available for micro gaps.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Token</th><th>Value</th><th>Observed / Recommended Usage</th></tr></thead>
+              <tbody>
+                <tr><td><code>space-0</code></td><td>0</td><td>Flush media, reset gaps.</td></tr>
+                <tr><td><code>space-1</code></td><td>4px</td><td>Icon-label micro gap, tiny stacked labels.</td></tr>
+                <tr><td><code>space-2</code></td><td>8px</td><td>Button icon gap, chip internals.</td></tr>
+                <tr><td><code>space-3</code></td><td>12px</td><td>Small button padding, nav links.</td></tr>
+                <tr><td><code>space-4</code></td><td>16px</td><td>Card text gaps, form helper gaps.</td></tr>
+                <tr><td><code>space-6</code></td><td>24px</td><td>Modal and card standard padding.</td></tr>
+                <tr><td><code>space-8</code></td><td>32px</td><td>Large modal/card padding, grid gaps.</td></tr>
+                <tr><td><code>space-12</code></td><td>48px</td><td>Header-to-grid gap, section heading stack.</td></tr>
+                <tr><td><code>space-16</code></td><td>64px</td><td>Dense section spacing.</td></tr>
+                <tr><td><code>space-20</code></td><td>80px</td><td>Observed common bottom section padding.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="effects">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">06 Shape & Effects</span>
+              <h2>Capsules, big corners, minimal elevation.</h2>
+            </div>
+            <p class="section-intro">Most components are either fully pill-shaped or strongly rounded rectangles. Shadows are rare and soft; inset glow is used for soft blue tab containers.</p>
+          </div>
+          <div class="grid-4">
+            <div class="panel"><h4>Radius</h4><p class="meta"><code>8, 16, 24, 32, 44, 999</code>. Use 44px for large course cards, 32px for modals, full for nav/buttons.</p></div>
+            <div class="panel"><h4>Borders</h4><p class="meta">1px low-opacity ink or white overlay. Avoid heavy outlines except focus states.</p></div>
+            <div class="panel"><h4>Shadows</h4><p class="meta">Header shadow: <code>0 8px 28px rgba(0,0,0,.06)</code>. Cards hover to medium only.</p></div>
+            <div class="panel"><h4>Background</h4><p class="meta">White base, lime arcs or bands, soft blue/pastel panels, no dark full-screen surfaces.</p></div>
+          </div>
+        </section>
+
+        <section class="section" id="components">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">07 Core Components</span>
+              <h2>Figma-ready families and states.</h2>
+            </div>
+            <p class="section-intro">Component examples use original content and generic labels. States are shown visibly so they can become Figma variants: default, hover, focus, active/selected, disabled, loading, and error where relevant.</p>
+          </div>
+
+          <div class="grid-2">
+            <article class="component-card">
+              <h3>Buttons</h3>
+              <p>Primary is dark pill; secondary is white pill; lime/blue are accent actions.</p>
+              <div class="state-row" style="margin-top:18px">
+                <button class="button small"><i data-lucide="arrow-right"></i>Small</button>
+                <button class="button">Default</button>
+                <button class="button large">Large</button>
+                <button class="button secondary">Secondary</button>
+                <button class="button lime">Accent</button>
+                <button class="button disabled">Disabled</button>
+                <button class="button"><span class="loading-dot"></span>Loading</button>
+              </div>
+            </article>
+
+            <article class="component-card">
+              <h3>Header & Navigation</h3>
+              <p>Floating pill header on desktop; compressed controls on mobile.</p>
+              <div class="panel soft" style="margin-top:18px;padding:10px 14px;border-radius:999px">
+                <div class="control-line" style="justify-content:space-between">
+                  <strong>LearnLab</strong>
+                  <nav class="control-line" aria-label="Demo navigation">
+                    <span class="pill">Courses</span><span class="pill">About</span><span class="pill">FAQ</span>
+                  </nav>
+                  <button class="button small">Free session</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="component-card">
+              <h3>Forms</h3>
+              <p>Inputs use soft blue surfaces, 40px radius, and prominent focus rings.</p>
+              <div class="grid-2" style="margin-top:18px">
+                <div class="field-stack"><label for="name">Input field</label><input class="input" id="name" value="Alex Morgan"></div>
+                <div class="field-stack"><label for="search">Search field</label><input class="input" id="search" placeholder="Search courses"></div>
+                <div class="field-stack"><label for="select">Select menu</label><select class="select" id="select"><option>Design basics</option><option>Coding</option></select></div>
+                <div class="field-stack"><label for="error">Error state</label><input class="input error" id="error" value="invalid@email"><span class="helper error">Use a valid email address.</span></div>
+              </div>
+              <div class="field-stack" style="margin-top:14px"><label for="message">Textarea</label><textarea class="textarea" id="message">Tell us what the learner enjoys.</textarea></div>
+            </article>
+
+            <article class="component-card">
+              <h3>Selection Controls</h3>
+              <p>Native controls work well with the system when wrapped in compact pill-like rows.</p>
+              <div class="control-line" style="margin-top:18px">
+                <label class="check"><input type="checkbox" checked> Project-based</label>
+                <label class="check"><input type="checkbox"> Recorded</label>
+                <label class="radio"><input type="radio" name="pace" checked> Weekly</label>
+                <label class="radio"><input type="radio" name="pace"> Intensive</label>
+                <span class="toggle on" aria-label="Toggle on"></span>
+                <span class="toggle" aria-label="Toggle off"></span>
+              </div>
+            </article>
+
+            <article class="component-card">
+              <h3>Tabs, Badges, Tags</h3>
+              <p>Tabs live in soft inset capsules. Active tab can use orange or dark fill.</p>
+              <div style="margin-top:18px">
+                <div class="tabs" role="tablist">
+                  <button class="tab" aria-selected="true">Coding</button>
+                  <button class="tab">Design</button>
+                  <button class="tab">Art</button>
+                  <button class="tab">Logic</button>
+                </div>
+                <div class="mini-stack"><span class="badge">Ages 8-12</span><span class="tag">Beginner</span><span class="tag">Live cohort</span></div>
+              </div>
+            </article>
+
+            <article class="component-card">
+              <h3>Links, Icons, Tooltip, Avatar</h3>
+              <p>Icons are rounded-line, 18-24px, paired with labels for unfamiliar actions.</p>
+              <div class="control-line" style="margin-top:18px">
+                <a class="link" href="#"><i data-lucide="arrow-up-right"></i>Learn more</a>
+                <button class="icon-button" aria-label="Open settings"><i data-lucide="settings"></i></button>
+                <span class="tooltip-wrap"><button class="icon-button" aria-label="Help"><i data-lucide="help-circle"></i></button><span class="tooltip">Short, direct helper copy.</span></span>
+                <span class="avatar">AM</span>
+              </div>
+            </article>
+
+            <article class="component-card">
+              <h3>Cards</h3>
+              <p>Large category cards use pastel backgrounds, oversized radii, and compact copy.</p>
+              <div class="grid-2" style="margin-top:18px">
+                <article class="course-card">
+                  <div><span class="badge">Ages 9-13</span><h4 style="margin-top:14px">Creative coding</h4><p class="meta">Build small games and interactive stories.</p></div>
+                  <div class="visual-strip"></div>
+                </article>
+                <article class="pricing-card">
+                  <span class="badge">Starter</span>
+                  <div class="price">$49</div>
+                  <p class="meta">Trial bundle with mentor matching and course guidance.</p>
+                  <button class="button">Choose plan</button>
+                </article>
+              </div>
+            </article>
+
+            <article class="component-card">
+              <h3>Accordion, Modal, Alert, Toast</h3>
+              <p>Disclosure patterns stay rounded and calm; overlays use soft black opacity.</p>
+              <div class="accordion" style="margin-top:18px">
+                <details open><summary>Can cards expand?</summary><p>Yes. Use a 180ms height/opacity transition and preserve clear keyboard focus.</p></details>
+                <details><summary>How should errors appear?</summary><p>Use red border plus plain-language helper text.</p></details>
+              </div>
+              <div class="grid-2" style="margin-top:18px">
+                <div class="alert"><i data-lucide="circle-check"></i><span>Course match saved.</span></div>
+                <div class="toast"><i data-lucide="bell"></i><span>Mentor replied.</span></div>
+              </div>
+            </article>
+          </div>
+
+          <article class="component-card" style="margin-top:18px">
+            <h3>Tables, Pagination, Breadcrumb, Footer</h3>
+            <div class="table-wrap" style="margin-top:18px">
+              <table>
+                <thead><tr><th>Course</th><th>Age</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody>
+                  <tr><td>Creative coding</td><td>9-13</td><td><span class="badge">Open</span></td><td><a class="link" href="#">View</a></td></tr>
+                  <tr><td>Visual design</td><td>10-14</td><td><span class="tag">Waitlist</span></td><td><a class="link" href="#">View</a></td></tr>
+                  <tr><td>Logic lab</td><td>8-12</td><td><span class="badge">Open</span></td><td><a class="link" href="#">View</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="control-line" style="justify-content:space-between;margin-top:18px">
+              <nav class="breadcrumb" aria-label="Breadcrumb"><span>Home</span><i data-lucide="chevron-right"></i><span>Courses</span><i data-lucide="chevron-right"></i><strong>Creative coding</strong></nav>
+              <nav class="pagination" aria-label="Pagination"><span class="page-btn active">1</span><span class="page-btn">2</span><span class="page-btn">3</span><span class="page-btn"><i data-lucide="arrow-right"></i></span></nav>
+            </div>
+            <footer class="footer-demo" style="margin-top:18px">
+              <div><strong>Learning System</strong><p class="meta">Soft, rounded footer band with newsletter action and low-density links.</p></div>
+              <div><strong>Explore</strong><a href="#">Courses</a><a href="#">Mentors</a></div>
+              <div><strong>Help</strong><a href="#">FAQ</a><a href="#">Contact</a></div>
+              <div><strong>Updates</strong><button class="button small">Subscribe</button></div>
+            </footer>
+          </article>
+        </section>
+
+        <section class="section" id="media">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">08 Iconography & Imagery</span>
+              <h2>Simple line icons, cheerful real-world visuals.</h2>
+            </div>
+            <p class="section-intro">Do not reproduce source illustrations or people imagery. Recreate only the principles: bright cutouts, rounded crops, sticker-like course visuals, and functional line icons.</p>
+          </div>
+          <div class="grid-3">
+            <article class="panel"><h4>Icons</h4><p class="meta">Outlined, rounded stroke, 18-24px standard, 2-2.5px stroke. Use filled dark square only for mobile menu or icon-only emphasis.</p></article>
+            <article class="panel"><h4>Illustration</h4><p class="meta">Use original friendly 3D or paper-like learning objects on pastel surfaces. Keep subject matter clear and inspectable.</p></article>
+            <article class="panel"><h4>Photography</h4><p class="meta">Use bright cutout portraits or rounded-corner crops. Avoid dark overlays, heavy blur, or stock-like abstract scenes.</p></article>
+          </div>
+        </section>
+
+        <section class="section" id="motion">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">09 Motion & Interaction</span>
+              <h2>Subtle, quick, tactile.</h2>
+            </div>
+            <p class="section-intro">Motion should make the rounded system feel responsive without becoming noisy. Use short durations and small distances.</p>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pattern</th><th>Duration</th><th>Easing</th><th>Behavior</th></tr></thead>
+              <tbody>
+                <tr><td>Button hover</td><td>160ms</td><td>ease-out</td><td>Translate Y -2px, darken/fill, soft shadow.</td></tr>
+                <tr><td>Card hover</td><td>180ms</td><td>ease-out</td><td>Translate Y -4px, medium shadow, preserve layout.</td></tr>
+                <tr><td>Dropdown/menu</td><td>160-200ms</td><td>cubic-bezier(.2,.8,.2,1)</td><td>Fade 0-100%, move 8px upward.</td></tr>
+                <tr><td>Modal</td><td>220ms</td><td>cubic-bezier(.2,.8,.2,1)</td><td>Overlay fade, card scale .98 to 1.</td></tr>
+                <tr><td>Accordion</td><td>180ms</td><td>ease</td><td>Height and opacity reveal. Respect reduced motion.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section" id="responsive">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">10 Responsive Behavior</span>
+              <h2>Collapse cleanly, keep the play.</h2>
+            </div>
+            <p class="section-intro">Large desktop carries the full composition. Tablet reduces columns. Mobile stacks cards, tightens typography, and uses horizontal scroll only for tabs/testimonials where useful.</p>
+          </div>
+          <div class="responsive-frames">
+            <div class="frame"><strong>Desktop 1440+</strong><div class="frame-screen"><div class="frame-line" style="width:60%"></div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"><div class="frame-card"></div><div class="frame-card"></div><div class="frame-card"></div></div><div style="display:grid;grid-template-columns:1.4fr 1fr;gap:10px"><div class="frame-card"></div><div class="frame-card"></div></div></div></div>
+            <div class="frame"><strong>Tablet 768-1023</strong><div class="frame-screen"><div class="frame-line" style="width:70%"></div><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px"><div class="frame-card"></div><div class="frame-card"></div></div><div class="frame-card"></div></div></div>
+            <div class="frame mobile"><strong>Mobile 360-767</strong><div class="frame-screen"><div class="frame-line" style="width:90%"></div><div class="frame-card"></div><div class="frame-card"></div><div class="frame-card"></div></div></div>
+          </div>
+        </section>
+
+        <section class="section" id="access">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">11 Accessibility</span>
+              <h2>AA-first, touch-friendly.</h2>
+            </div>
+            <p class="section-intro">The observed black-on-pastel palette is generally strong. Accent colors need careful text pairing, especially orange and blue for small white text.</p>
+          </div>
+          <div class="grid-2">
+            <article class="panel">
+              <h4>Checklist</h4>
+              <ul class="list">
+                <li>Minimum touch target: 44px, with 52-60px for primary CTAs.</li>
+                <li>Use visible 3px blue focus ring with offset on all controls.</li>
+                <li>Pair error borders with text, not color alone.</li>
+                <li>Use semantic labels for form fields and icon buttons.</li>
+                <li>Respect reduced motion and avoid essential animated-only content.</li>
+              </ul>
+            </article>
+            <article class="panel">
+              <h4>Contrast Guidance</h4>
+              <ul class="list">
+                <li>Ink <code>#262626</code> on white/pastels passes AA for body text.</li>
+                <li>White on ink passes AA comfortably.</li>
+                <li>White on blue <code>#498BFF</code> is best for 18px+ bold or use darker blue for small text.</li>
+                <li>Ink on lime/orange is safer than white for normal text.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="tokens">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">12 Design Tokens</span>
+              <h2>Semantic names, portable values.</h2>
+            </div>
+            <p class="section-intro">Use semantic tokens in Figma variables and code. Keep observed values as primitives and map them to role-based decisions.</p>
+          </div>
+          <div class="grid-2">
+            <div class="token-code">
+              <code>color-brand-primary: #D3FF5F;</code>
+              <code>color-action-primary-default: #262626;</code>
+              <code>color-action-primary-hover: #000000;</code>
+              <code>color-surface-default: #FFFFFF;</code>
+              <code>color-surface-subtle: #F4F6FF;</code>
+              <code>color-text-primary: #262626;</code>
+              <code>color-text-secondary: #808080;</code>
+              <code>color-border-default: rgba(28,28,28,.08);</code>
+            </div>
+            <div class="token-code">
+              <code>font-display-family: Inter Tight;</code>
+              <code>type-display-lg: 96px / 88px / 900;</code>
+              <code>type-display-md: 68px / 68px / 900;</code>
+              <code>space-card-padding: 24px 32px;</code>
+              <code>radius-card-lg: 44px;</code>
+              <code>radius-control-pill: 999px;</code>
+              <code>shadow-floating-header: 0 8px 28px rgba(0,0,0,.06);</code>
+              <code>motion-fast: 160ms ease-out;</code>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="examples">
+          <div class="section-head">
+            <div>
+              <span class="section-kicker">13 Real UI Examples</span>
+              <h2>Use the system without copying the source.</h2>
+            </div>
+            <p class="section-intro">These examples demonstrate reusable principles with original labels and generic education content. They are safe starting points for Figma components.</p>
+          </div>
+          <div class="grid-3">
+            <article class="course-card">
+              <div><span class="badge">Ages 8-10</span><h4 style="margin-top:14px">Logic adventures</h4><p class="meta">A gentle path into puzzles, patterns, and confidence.</p></div>
+              <button class="button small secondary">Explore</button>
+              <div class="visual-strip"></div>
+            </article>
+            <article class="course-card" style="background:var(--color-surface-pink)">
+              <div><span class="badge">Ages 11-14</span><h4 style="margin-top:14px">Visual studio</h4><p class="meta">Make posters, icons, and polished digital projects.</p></div>
+              <button class="button small secondary">Explore</button>
+              <div class="visual-strip"></div>
+            </article>
+            <article class="course-card" style="background:var(--color-surface-lime)">
+              <div><span class="badge">Ages 15-17</span><h4 style="margin-top:14px">Prototype lab</h4><p class="meta">Turn ideas into usable interfaces and simple apps.</p></div>
+              <button class="button small secondary">Explore</button>
+              <div class="visual-strip"></div>
+            </article>
+          </div>
+
+          <div class="do-dont" style="margin-top:18px">
+            <article class="do">
+              <h3>Do</h3>
+              <ul class="list">
+                <li>Use lime highlight sparingly to focus attention.</li>
+                <li>Keep headings bold, short, and rhythmically stacked.</li>
+                <li>Give every interactive element a strong rounded shape.</li>
+                <li>Use original imagery that fits the learning context.</li>
+              </ul>
+            </article>
+            <article class="dont">
+              <h3>Don’t</h3>
+              <ul class="list">
+                <li>Copy the reference logo, brand name, illustrations, or written content.</li>
+                <li>Overuse accent colors until the page becomes visually noisy.</li>
+                <li>Use thin low-contrast labels on pastel surfaces.</li>
+                <li>Replace real imagery needs with empty decorative shapes.</li>
+              </ul>
+            </article>
+          </div>
+          <p class="small-note">Evidence basis: live reference capture at 1440px, 834px, and 390px on June 25, 2026. Values marked as estimated are inferred extensions, not directly observed claims.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+
+    document.querySelectorAll('.tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tab.parentElement.querySelectorAll('.tab').forEach((item) => item.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+      });
+    });
+  </script>
+</body>
+</html>
